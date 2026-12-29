@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Your salary doesn't finish. It leaks. Put income, bills, savings and spending on one page before the month starts. Start with the free mini planner." />
+    <link rel="icon" href="data:," />
+    <title>Life &amp; Money Reset — Your salary doesn't finish. It leaks.</title>
+
+    <!-- Meta Pixel events: see the script at the end of <body>. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3f6f0;
+        --surface: #ffffff;
+        --surface-2: #e9efe4;
+        --ink: #15211a;
+        --muted: #55665b;
+        --line: #d7e0d2;
+        --green: #0f6b43;
+        --green-deep: #0a3d27;
+        --lime: #cdea8f;
+        --amber: #f5a400;
+        --amber-ink: #221600;
+        --sheet: #ffffff;
+        --sheet-line: #dde5da;
+        --shadow: 0 24px 50px rgba(10, 61, 39, .16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1410;
+          --surface: #16211a;
+          --surface-2: #1c2a20;
+          --ink: #eef4ec;
+          --muted: #a9bbae;
+          --line: #2a3a2e;
+          --green: #4cc38a;
+          --green-deep: #cdea8f;
+          --lime: #2c4a33;
+          --amber: #f5a400;
+          --amber-ink: #221600;
+          --sheet: #f7faf3;
+          --sheet-line: #dde5da;
+          --shadow: 0 24px 50px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width: 760px) { body { padding-bottom: 0; } }
+      .wrap { width: min(720px, 100% - 40px); margin-inline: auto; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 18px 0 6px;
+      }
+      .brand { font-weight: 900; letter-spacing: -.02em; font-size: 1.02rem; text-decoration: none; }
+      .brand span { color: var(--green); }
+      .topbar .free-link {
+        font-family: "IBM Plex Mono", monospace; font-size: .8rem; font-weight: 600;
+        text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px;
+        padding: 9px 14px; min-height: 38px; display: inline-flex; align-items: center;
+        white-space: nowrap; transition: background .15s ease, color .15s ease;
+      }
+      .topbar .free-link:hover { background: var(--ink); color: var(--bg); }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 34px 0 10px; }
+      .pill {
+        display: inline-block; background: var(--lime); color: var(--green-deep);
+        font-family: "IBM Plex Mono", monospace; font-size: .78rem; font-weight: 600;
+        padding: 6px 12px; border-radius: 999px; margin: 0 0 20px;
+      }
+      @media (prefers-color-scheme: dark) { .pill { color: #d9f2c2; } }
+      h1 {
+        font-size: clamp(2.55rem, 10.5vw, 4.4rem);
+        line-height: .98; letter-spacing: -.035em; font-weight: 900;
+        margin: 0 0 22px; text-wrap: balance;
+      }
+      h1 .leak { color: var(--green); }
+      .lede { font-size: 1.14rem; color: var(--muted); margin: 0 0 14px; max-width: 34em; }
+      .lede strong { color: var(--ink); }
+      .promise { font-size: 1.14rem; margin: 0 0 30px; max-width: 34em; }
+      .promise strong { background: linear-gradient(transparent 62%, var(--lime) 62%); padding: 0 2px; }
+      @media (prefers-color-scheme: dark) { .promise strong { background: none; color: var(--green-deep); } }
+
+      .cta {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%; min-height: 60px; padding: 16px 22px;
+        background: var(--amber); color: var(--amber-ink);
+        font-size: 1.12rem; font-weight: 800; letter-spacing: -.01em;
+        text-decoration: none; border-radius: 14px; border: 2px solid var(--amber-ink);
+        box-shadow: 0 5px 0 var(--amber-ink);
+        transition: transform .12s ease, box-shadow .12s ease;
+      }
+      .cta:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--amber-ink); }
+      .cta:active { transform: translateY(5px); box-shadow: 0 0 0 var(--amber-ink); }
+      .cta .arrow { font-weight: 900; }
+      .cta-note {
+        text-align: center; color: var(--muted); font-size: .92rem; margin: 20px 0 0;
+        font-family: "IBM Plex Mono", monospace;
+      }
+      @media (min-width: 760px) {
+        .cta { width: auto; min-width: 380px; }
+        .cta-note { text-align: left; padding-left: 6px; }
+      }
+
+      /* ---------- sections ---------- */
+      section { padding: 52px 0 6px; }
+      h2 {
+        font-size: clamp(1.75rem, 6.5vw, 2.5rem); line-height: 1.05;
+        letter-spacing: -.03em; font-weight: 900; margin: 0 0 16px; text-wrap: balance;
+      }
+      .section-lede { color: var(--muted); margin: 0 0 26px; max-width: 36em; }
+      .section-lede strong { color: var(--ink); }
+
+      /* pain list */
+      .pain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .pain-list li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 18px 16px 52px; position: relative; font-weight: 600;
+      }
+      .pain-list li::before {
+        content: "—"; position: absolute; left: 18px; top: 14px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--amber);
+        background: var(--green-deep); color: var(--lime);
+        width: 24px; height: 24px; border-radius: 50%;
+        display: grid; place-items: center; font-size: .85rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        .pain-list li::before { background: var(--lime); color: #d9f2c2; }
+      }
+      .pain-list li small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+      /* ---------- the sheet ---------- */
+      .sheet-zone { padding-top: 8px; }
+      .sheet {
+        background: var(--sheet); color: #15211a; border-radius: 10px;
+        box-shadow: var(--shadow); padding: 26px 24px 20px;
+        transform: rotate(-1.1deg); margin: 30px 2px 36px;
+        border: 1px solid var(--sheet-line);
+      }
+      .sheet-head {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+        border-bottom: 2.5px solid #15211a; padding-bottom: 12px; margin-bottom: 6px;
+      }
+      .sheet-head .sheet-title { font-weight: 900; letter-spacing: -.02em; font-size: 1.15rem; }
+      .sheet-head .sheet-month { font-family: "IBM Plex Mono", monospace; font-size: .78rem; color: #55665b; white-space: nowrap; }
+      .sheet-row {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        padding: 11px 0; border-bottom: 1px solid var(--sheet-line);
+      }
+      .sheet-row .what { font-weight: 700; }
+      .sheet-row .what small { display: block; font-weight: 400; color: #55665b; font-size: .86rem; }
+      .sheet-row .amt {
+        font-family: "IBM Plex Mono", monospace; font-size: .85rem; color: #8a9a8e;
+        border-bottom: 1.5px dotted #b9c6b4; min-width: 92px; text-align: right; padding-bottom: 2px;
+        white-space: nowrap;
+      }
+      .sheet-total {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        padding: 14px 0 4px; font-weight: 900;
+      }
+      .sheet-total .amt { font-family: "IBM Plex Mono", monospace; color: #0f6b43; white-space: nowrap; }
+
+      .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 22px; }
+      .steps li { counter-increment: step; padding-left: 58px; position: relative; }
+      .steps li::before {
+        content: counter(step);
+        position: absolute; left: 0; top: -2px;
+        width: 40px; height: 40px; border-radius: 50%;
+        background: var(--green-deep); color: var(--lime);
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1.05rem;
+        display: grid; place-items: center;
+      }
+      @media (prefers-color-scheme: dark) { .steps li::before { background: var(--lime); color: #d9f2c2; } }
+      .steps h3 { margin: 4px 0 4px; font-size: 1.12rem; letter-spacing: -.01em; }
+      .steps p { margin: 0; color: var(--muted); }
+
+      /* ---------- inside the bundle ---------- */
+      .inside { list-style: none; margin: 0; padding: 0; }
+      .inside li {
+        display: grid; grid-template-columns: 78px 1fr; gap: 16px; align-items: baseline;
+        padding: 20px 0; border-top: 1px solid var(--line);
+      }
+      .inside li:last-child { border-bottom: 1px solid var(--line); }
+      .inside .num {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--green);
+        font-size: 1.3rem; letter-spacing: -.02em;
+      }
+      .inside h3 { margin: 0 0 3px; font-size: 1.12rem; letter-spacing: -.01em; }
+      .inside p { margin: 0; color: var(--muted); }
+
+      /* ---------- free + price cards ---------- */
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        padding: 28px 24px; margin-top: 8px;
+      }
+      .card h2 { margin-bottom: 10px; }
+      .card p { color: var(--muted); margin: 0 0 24px; }
+      .card p.cta-note { margin: 20px 0 0; }
+      .card p strong { color: var(--ink); }
+      .price-line { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
+      .price { font-size: 3rem; font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+      .price-sub { font-family: "IBM Plex Mono", monospace; font-size: .85rem; color: var(--muted); }
+      .or-free { text-align: center; margin: 18px 0 0; color: var(--muted); font-size: .98rem; }
+      .or-free a {
+        color: var(--green); font-weight: 700; text-underline-offset: 3px;
+        display: inline-block; padding: 8px 4px; min-height: 36px;
+      }
+      @media (min-width: 760px) {
+        .card .cta { width: 100%; }
+        .card .cta-note { text-align: center; }
+      }
+
+      /* ---------- faq ---------- */
+      .faq details { border-top: 1px solid var(--line); }
+      .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+      .faq summary {
+        cursor: pointer; font-weight: 700; padding: 18px 36px 18px 0; position: relative;
+        list-style: none; min-height: 36px;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+        font-family: "IBM Plex Mono", monospace; font-size: 1.3rem; color: var(--green);
+      }
+      .faq details[open] summary::after { content: "–"; }
+      .faq details p { margin: 0 0 20px; color: var(--muted); max-width: 36em; }
+
+      footer {
+        margin-top: 64px; padding: 28px 0 40px; border-top: 1px solid var(--line);
+        color: var(--muted); font-size: .92rem;
+      }
+      footer .foot-brand { font-weight: 900; color: var(--ink); margin: 0 0 8px; }
+      footer p { margin: 0 0 8px; max-width: 38em; }
+      footer a { color: var(--green); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 6px 2px; min-height: 32px; }
+
+      /* ---------- sticky mobile CTA ---------- */
+      .sticky-cta {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        padding: 12px 20px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line);
+      }
+      .sticky-cta .cta { min-height: 54px; font-size: 1.05rem; }
+      @media (min-width: 760px) { .sticky-cta { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="#top">Life <span>&amp;</span> Money Reset</a>
+        <a class="free-link js-lead" href="https://lifemoneyreset.gumroad.com/l/free-2027-mini-reset-planner">Free mini planner</a>
+      </header>
+
+      <main id="top">
+        <!-- Pain first -->
+        <div class="hero">
+          <p class="pill">Rent due Friday. Salary gone by the 15th.</p>
+          <h1>Your salary doesn't finish. <span class="leak">It leaks.</span></h1>
+          <p class="lede">
+            The money lands, the month starts, and somewhere between transport, food,
+            family requests and bills you forgot were coming, it's gone —
+            <strong>with nothing to show for where it went.</strong>
+          </p>
+          <p class="promise">
+            What if you could see the <strong>whole month on one page</strong> —
+            before it starts, while you can still decide? <strong>15 minutes, once a month.</strong>
+          </p>
+          <a class="cta js-lead" href="https://lifemoneyreset.gumroad.com/l/free-2027-mini-reset-planner">
+            Get the free mini planner <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <p class="cta-note">Free · No card · Tap, enter your email, leave price at 0, download</p>
+        </div>
+
+        <!-- Recognition -->
+        <section aria-labelledby="familiar">
+          <h2 id="familiar">Sound familiar?</h2>
+          <ul class="pain-list">
+            <li>By the 15th, you're counting days to payday
+              <small>Half the month left, almost none of the money.</small></li>
+            <li>A bill arrives and it feels like a surprise
+              <small>Rent, school fees, subscriptions — they were never a surprise. They just weren't written down.</small></li>
+            <li>You meant to save, but saving was what's left over
+              <small>And nothing is ever left over.</small></li>
+            <li>You can't say where last month's money went
+              <small>Not because you were reckless. Because nobody showed you the whole picture at once.</small></li>
+          </ul>
+          <p class="section-lede" style="margin-top:26px">
+            This is not a discipline problem. <strong>It's a visibility problem.</strong>
+            You can't steer a month you can't see.
+          </p>
+        </section>
+
+        <!-- The mechanism -->
+        <section class="sheet-zone" aria-labelledby="mechanism">
+          <h2 id="mechanism">The One-Page Month</h2>
+          <p class="section-lede">
+            One page. Four lines that matter. <strong>Income, bills, savings and spending</strong> —
+            written down before the month begins, so every naira, pound or dollar
+            already has a job before it can leak.
+          </p>
+
+          <div class="sheet" role="img" aria-label="Illustration of a One-Page Month sheet with lines for income, bills, savings and spending, and a total decided on purpose.">
+            <div class="sheet-head">
+              <span class="sheet-title">One-Page Month</span>
+              <span class="sheet-month">NEXT MONTH · BEFORE IT STARTS</span>
+            </div>
+            <div class="sheet-row">
+              <span class="what">Income<small>Example month</small></span>
+              <span class="amt">$3,000</span>
+            </div>
+            <div class="sheet-row">
+              <span class="what">Rent + bills<small>Paid first, no surprises</small></span>
+              <span class="amt">− $1,450</span>
+            </div>
+            <div class="sheet-row">
+              <span class="what">Food + transport<small>With a limit you chose</small></span>
+              <span class="amt">− $620</span>
+            </div>
+            <div class="sheet-row">
+              <span class="what">Family + savings first<small>Not whatever is left</small></span>
+              <span class="amt">− $700</span>
+            </div>
+            <div class="sheet-total">
+              <span>Truly left</span>
+              <span class="amt">$230 · decided</span>
+            </div>
+          </div>
+
+          <ol class="steps">
+            <li>
+              <h3>Write what comes in</h3>
+              <p>Salary and anything else, on one line, before the month starts.</p>
+            </li>
+            <li>
+              <h3>Give bills and savings their place first</h3>
+              <p>The fixed costs stop being surprises, and saving stops depending on leftovers.</p>
+            </li>
+            <li>
+              <h3>Set the spending limit yourself</h3>
+              <p>What's left is yours to spend — without the 15th-of-the-month panic, because the plan already accounted for the whole month.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Free first -->
+        <section aria-labelledby="free">
+          <div class="card">
+            <h2 id="free">Start free. See next month clearly.</h2>
+            <p>
+              The <strong>free mini planner</strong> lets you try the One-Page Month on your
+              next month before you spend anything. Download it, fill in your four lines,
+              and look at your month the way you've never seen it: all at once, in advance.
+            </p>
+            <a class="cta js-lead" href="https://lifemoneyreset.gumroad.com/l/free-2027-mini-reset-planner">
+              Get the free mini planner <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <p class="cta-note">Free · No card · Tap, enter your email, leave price at 0, download</p>
+          </div>
+        </section>
+
+        <!-- What's inside -->
+        <section aria-labelledby="inside">
+          <h2 id="inside">Want the full reset for next year?</h2>
+          <p class="section-lede">
+            The <strong>2027 Life &amp; Money Reset Bundle</strong> takes the One-Page Month
+            and builds your whole year around it.
+          </p>
+          <ul class="inside">
+            <li>
+              <span class="num">118</span>
+              <div>
+                <h3>118-page 2027 planner (PDF)</h3>
+                <p>A full year of planning pages, so every month starts on one page — not in a panic.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">2-in-1</span>
+              <div>
+                <h3>Budget &amp; habit tracker</h3>
+                <p>Track the money and the habits side by side, because they move together.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">75</span>
+              <div>
+                <h3>75 AI prompts</h3>
+                <p>Ready-to-use prompts to help you plan, review and reset — no staring at a blank page.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">Start</span>
+              <div>
+                <h3>Quick-start guide</h3>
+                <p>How to set up your first One-Page Month and get going without overthinking it.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Price last -->
+        <section aria-labelledby="price">
+          <div class="card">
+            <h2 id="price">The full bundle</h2>
+            <p class="price-line">
+              <span class="price">$20</span>
+              <span class="price-sub">2027 Life &amp; Money<br />Reset Bundle</span>
+            </p>
+            <p>
+              The 118-page planner, budget &amp; habit tracker, 75 AI prompts and the
+              quick-start guide. Checkout and download are handled by Gumroad.
+            </p>
+            <a class="cta js-checkout" href="https://lifemoneyreset.gumroad.com/l/2027-life-money-reset-bundle">
+              Get the full bundle — $20 <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <p class="or-free">
+              Not ready? <a class="js-lead" href="https://lifemoneyreset.gumroad.com/l/free-2027-mini-reset-planner">Start with the free mini planner</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" aria-labelledby="faq">
+          <h2 id="faq">Questions</h2>
+          <details>
+            <summary>Is the mini planner really free?</summary>
+            <p>Yes. It's a free download on Gumroad — no card needed. It's the simplest way to try the One-Page Month on your next month before deciding anything else.</p>
+          </details>
+          <details>
+            <summary>What format is the bundle?</summary>
+            <p>The 2027 planner is a 118-page PDF. The bundle also includes the budget &amp; habit tracker, 75 AI prompts and a quick-start guide, delivered through Gumroad after checkout.</p>
+          </details>
+          <details>
+            <summary>When should I start?</summary>
+            <p>Before your next month starts — that's the whole point of the One-Page Month. And if next year is going to be different, the time to see it on paper is before it begins, not after January has already spent you.</p>
+          </details>
+          <details>
+            <summary>Where do I download it?</summary>
+            <p>Both the free mini planner and the full bundle are delivered by Gumroad. Tap a button on this page and you'll be taken to the Gumroad page to download or check out.</p>
+          </details>
+        </section>
+      </main>
+
+      <footer>
+        <p class="foot-brand">Life &amp; Money Reset</p>
+        <p>
+          <a class="js-lead" href="https://lifemoneyreset.gumroad.com/l/free-2027-mini-reset-planner">Free mini planner</a> ·
+          <a class="js-checkout" href="https://lifemoneyreset.gumroad.com/l/2027-life-money-reset-bundle">Full bundle — $20</a>
+        </p>
+        <p>This page sends page-view and button-click events to Meta to measure how ads perform. It sets no cookies. Downloads and checkout happen on Gumroad.</p>
+      </footer>
+    </div>
+
+    <div class="sticky-cta">
+      <a class="cta js-lead" href="https://lifemoneyreset.gumroad.com/l/free-2027-mini-reset-planner">
+        Get the free mini planner <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <script>
+      (function () {
+        // Meta Pixel events (PageView / Lead / InitiateCheckout) for pixel
+        // 1740596560781594, sent via Meta's beacon endpoint with credentials
+        // omitted so nothing is persisted in a visitor's browser.
+        var PIXEL_ID = '1740596560781594';
+        function fire(eventName, params) {
+          var url = 'https://www.facebook.com/tr?id=' + PIXEL_ID +
+            '&ev=' + encodeURIComponent(eventName) + '&noscript=1';
+          if (params) {
+            for (var key in params) {
+              if (Object.prototype.hasOwnProperty.call(params, key)) {
+                url += '&cd[' + encodeURIComponent(key) + ']=' +
+                  encodeURIComponent(params[key]);
+              }
+            }
+          }
+          url += '&r=' + Date.now();
+          try {
+            var request = fetch(url, {
+              method: 'GET',
+              mode: 'no-cors',
+              credentials: 'omit',
+              keepalive: true
+            });
+            if (request && request.catch) { request.catch(function () {}); }
+          } catch (err) {
+            var img = new Image(1, 1);
+            img.src = url;
+          }
+        }
+        fire('PageView');
+        var leadButtons = document.querySelectorAll('.js-lead');
+        for (var i = 0; i < leadButtons.length; i++) {
+          leadButtons[i].addEventListener('click', function () { fire('Lead'); });
+        }
+        var checkoutButtons = document.querySelectorAll('.js-checkout');
+        for (var j = 0; j < checkoutButtons.length; j++) {
+          checkoutButtons[j].addEventListener('click', function () {
+            fire('InitiateCheckout', { value: 20, currency: 'USD' });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
